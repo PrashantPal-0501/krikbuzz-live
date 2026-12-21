@@ -129,3 +129,9 @@ main>.scorecard-panel{width:100%!important;max-width:none!important;justify-self
   .layout>.side .chat-list{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
   .layout>.side>.panel:last-child .form-row{flex:0 0 auto}
 }
+
+/* Allow page scrolling to continue after the ball feed reaches either end. */
+.layout .feed{overscroll-behavior: auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y}
+
+/* Give Ask and Fan leaderboard equal halves of the full-width row. */
+@media(min-width:601px){main>.bottom-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}}
