@@ -90,3 +90,12 @@ main>.scorecard-panel{width:100%!important;max-width:none!important;justify-self
   main>.layout>.side>.predict-panel{width:100%;min-width:0;min-height:280px;height:100%;align-self:stretch}
 }
 @media(max-width:900px){main>.layout>.side{height:auto;grid-template-rows:auto auto}}
+
+/* Place the prediction column immediately beside the live delivery column. */
+@media(min-width:901px){
+  main>.layout{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(320px,1fr)!important;grid-template-areas:none!important;column-gap:20px!important;align-items:start!important}
+  main>.layout>.panel:first-child{grid-area:auto!important;grid-column:1!important;min-width:0}
+  main>.layout>.side{grid-area:auto!important;grid-column:2!important;grid-row:1!important;position:static!important;width:100%!important;min-width:0;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  main>.layout>.side>.predict-panel{grid-area:auto!important;width:100%!important;min-width:0}
+}
+@media(max-width:900px){main>.layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important}main>.layout>.panel:first-child,main>.layout>.side{grid-area:auto!important;grid-column:1!important;grid-row:auto!important}}
