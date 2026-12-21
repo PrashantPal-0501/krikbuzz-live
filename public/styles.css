@@ -79,3 +79,6 @@ main>.bottom-grid{grid-area:bottom;display:grid;grid-template-columns:repeat(3,m
 
 /* Scorecard should span the same full content width as Match Center. */
 main>.scorecard-panel{width:100%!important;max-width:none!important;justify-self:stretch!important;grid-column:1/-1!important;box-sizing:border-box}
+
+/* Explicit grid row and both column lines: Scorecard matches the full Live Score width. */
+@media(min-width:901px){main>.scorecard-panel{grid-area:4 / 1 / 5 / -1!important;width:100%!important;max-width:none!important;justify-self:stretch!important}}
