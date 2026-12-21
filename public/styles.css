@@ -82,3 +82,11 @@ main>.scorecard-panel{width:100%!important;max-width:none!important;justify-self
 
 /* Explicit grid row and both column lines: Scorecard matches the full Live Score width. */
 @media(min-width:901px){main>.scorecard-panel{grid-area:4 / 1 / 5 / -1!important;width:100%!important;max-width:none!important;justify-self:stretch!important}}
+
+/* Let Predict next over fill the full right-hand space beside Ball-by-ball. */
+@media(min-width:901px){
+  main>.layout{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;align-items:stretch!important}
+  main>.layout>.side{width:100%;min-width:0;height:100%;align-self:stretch;align-content:stretch;grid-template-rows:minmax(280px,1fr) auto;gap:14px}
+  main>.layout>.side>.predict-panel{width:100%;min-width:0;min-height:280px;height:100%;align-self:stretch}
+}
+@media(max-width:900px){main>.layout>.side{height:auto;grid-template-rows:auto auto}}
