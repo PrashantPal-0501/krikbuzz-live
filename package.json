@@ -1,0 +1,1 @@
+{"name":"krikbuzz-live","version":"1.0.0","private":true,"engines":{"node":">=22.13"},"scripts":{"start":"node server.js"},"dependencies":{"express":"4.21.2","redis":"^4.7.0","ws":"8.18.0"}}
