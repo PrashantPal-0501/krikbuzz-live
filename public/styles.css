@@ -117,3 +117,15 @@ main>.scorecard-panel{width:100%!important;max-width:none!important;justify-self
   .layout>.side .chat-list{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
   .layout>.side>.panel:last-child .form-row{flex:0 0 auto}
 }
+
+/* Reduce Ball-by-ball by 200px and keep the right-hand cards within the same total height. */
+@media(min-width:901px){
+  .layout>.panel:first-child{height:500px!important;box-sizing:border-box;display:flex;flex-direction:column}
+  .layout>.panel:first-child>.panel-head{flex:0 0 auto}
+  .layout>.panel:first-child .feed{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
+  .layout>.side{height:500px!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:14px}
+  .layout>.side>.panel{height:auto!important;min-height:0!important;overflow:hidden;display:flex;flex-direction:column}
+  .layout>.side>.panel>.panel-head{flex:0 0 auto}
+  .layout>.side .chat-list{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
+  .layout>.side>.panel:last-child .form-row{flex:0 0 auto}
+}
