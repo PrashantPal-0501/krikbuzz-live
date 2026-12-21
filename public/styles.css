@@ -81,3 +81,17 @@ main{display:flex!important;flex-direction:column!important;gap:18px!important;w
 .left-column>.panel:first-child .feed{height:auto;max-height:none;min-height:0;flex:1 1 auto;overflow-y:auto}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout>.side{grid-template-rows:auto auto auto}.layout>.side>.panel:last-child{height:auto;min-height:0}.layout>.side .chat-list{max-height:240px}.left-column>.panel:first-child{height:330px;min-height:330px;max-height:330px}}
 @media(max-width:560px){.shell{width:calc(100% - 24px)}main{gap:14px!important;padding-top:18px}.layout{gap:14px}.left-column{gap:14px}.layout>.side{gap:12px}.left-column>.panel:first-child{height:300px;min-height:300px;max-height:300px}.left-column>.panel:first-child .feed{max-height:none}}
+/* Full-width scoreboard, 8/4 scorecard and live-feed columns. */
+main{display:flex!important;flex-direction:column!important;gap:18px!important;width:100%;padding:26px 0 48px}
+.layout{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:18px;align-items:start;width:100%;min-width:0}
+.left-column{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;min-width:0}
+.layout>.side{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:330px auto auto auto;gap:15px;align-content:start;align-self:start;height:auto;min-width:0;position:static}
+.layout>.side>.panel:first-child{height:330px;min-height:330px;max-height:330px;display:flex;flex-direction:column}
+.layout>.side>.panel:first-child>.panel-head{flex:0 0 auto}
+.layout>.side>.panel:first-child .feed{height:auto;max-height:none;min-height:0;flex:1 1 auto;overflow-y:auto}
+.layout>.side>.panel:last-child{height:330px;min-height:0;display:flex;flex-direction:column}
+.layout>.side .chat-list{flex:1 1 auto;min-height:64px;max-height:none;overflow-y:auto}
+.scorecard-panel{width:100%;min-width:0}
+.scorecard-panel .scorecard-details{grid-template-columns:minmax(0,1fr);gap:18px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout>.side{grid-template-rows:330px auto auto auto}.layout>.side>.panel:last-child{height:auto;min-height:0}.layout>.side .chat-list{max-height:240px}}
+@media(max-width:560px){main{gap:14px!important;padding-top:18px}.layout{gap:14px}.left-column{gap:14px}.layout>.side{gap:12px;grid-template-rows:300px auto auto auto}.layout>.side>.panel:first-child{height:300px;min-height:300px;max-height:300px}}
