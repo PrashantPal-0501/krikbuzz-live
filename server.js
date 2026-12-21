@@ -208,6 +208,7 @@ async function ask(m, question) {
 
 // ---------- API ----------
 const app = express();
+app.use((req, res, next) => { res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type'); res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); if (req.method === 'OPTIONS') return res.sendStatus(204); next(); });
 app.use(express.json({ limit: '10kb' }), express.static(__dirname + '/public'));
 const bad = (res, code, error) => res.status(code).json({ error });
 app.get('/api/health', (q, res) => res.json({ status: 'ok' }));
