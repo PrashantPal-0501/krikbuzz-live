@@ -68,3 +68,11 @@ main>.bottom-grid{grid-area:bottom;display:grid;grid-template-columns:repeat(3,m
   main>.scorecard-panel,main>.layout{width:100%;min-width:0}
   main>.layout{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Full-width scorecard above the two-column live match tools. */
+@media(min-width:901px){
+  main{grid-template-areas:"eyebrow eyebrow" "match match" "score score" "scorecard scorecard" "layout layout" "bottom bottom" "summary summary" "footer footer"!important}
+  main>.scorecard-panel{grid-area:scorecard;width:100%;max-width:none}
+  main>.layout{grid-area:layout;grid-template-columns:minmax(0,2fr) minmax(320px,1fr)!important;align-items:start}
+  .layout>.side{grid-template-columns:minmax(0,1fr);align-content:start}
+}
