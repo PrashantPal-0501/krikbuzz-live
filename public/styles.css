@@ -76,3 +76,6 @@ main>.bottom-grid{grid-area:bottom;display:grid;grid-template-columns:repeat(3,m
   main>.layout{grid-area:layout;grid-template-columns:minmax(0,2fr) minmax(320px,1fr)!important;align-items:start}
   .layout>.side{grid-template-columns:minmax(0,1fr);align-content:start}
 }
+
+/* Scorecard should span the same full content width as Match Center. */
+main>.scorecard-panel{width:100%!important;max-width:none!important;justify-self:stretch!important;grid-column:1/-1!important;box-sizing:border-box}
