@@ -55,3 +55,5 @@ main{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"eyebrow"
 .scorecard-panel .innings-card{margin:0;padding:20px;border-radius:14px}
 .scorecard-panel .scorecard-details{gap:20px}
 @media(max-width:520px){.scorecard-panel .innings-choice{flex-basis:132px;min-width:112px}.scorecard-panel .innings-card{padding:16px}.scorecard-panel .scorecard-details{gap:16px}}
+/* Keep the chat panel compact beside the ball feed on desktop. */
+@media(min-width:1000px){.layout>.side{height:auto;align-self:start;align-content:start;grid-template-rows:auto auto 330px}.layout>.side>.panel:last-child{height:330px;min-height:0;display:flex;flex-direction:column}.layout>.side .chat-list{flex:1 1 auto;min-height:64px;max-height:none;overflow-y:auto}}
