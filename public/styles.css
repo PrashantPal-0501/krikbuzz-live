@@ -99,3 +99,21 @@ main>.scorecard-panel{width:100%!important;max-width:none!important;justify-self
   main>.layout>.side>.predict-panel{grid-area:auto!important;width:100%!important;min-width:0}
 }
 @media(max-width:900px){main>.layout{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important}main>.layout>.panel:first-child,main>.layout>.side{grid-area:auto!important;grid-column:1!important;grid-row:auto!important}}
+
+/* Match the Ball-by-ball and Predict next over card heights on desktop. */
+@media(min-width:901px){
+  .layout>.panel:first-child,.layout>.side>.predict-panel{height:700px!important;box-sizing:border-box}
+  .layout>.panel:first-child{display:flex;flex-direction:column}
+  .layout>.panel:first-child>.panel-head{flex:0 0 auto}
+  .layout>.panel:first-child .feed{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
+  .layout>.side>.predict-panel{align-self:stretch}
+}
+
+/* The two right cards share the Ball-by-ball card's total desktop height. */
+@media(min-width:901px){
+  .layout>.side{height:700px!important;align-self:start;align-content:stretch;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:14px}
+  .layout>.side>.panel{height:auto!important;min-height:0!important;display:flex;flex-direction:column;overflow:hidden}
+  .layout>.side>.panel>.panel-head{flex:0 0 auto}
+  .layout>.side .chat-list{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
+  .layout>.side>.panel:last-child .form-row{flex:0 0 auto}
+}
