@@ -43,55 +43,14 @@ main{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"eyebrow"
 /* Simple innings highlight rows */
 .main-summary .list{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.main-summary .summary-card{display:block;margin:0;padding:14px 4px;border:0;border-bottom:1px solid #ffffff16;border-radius:0;background:transparent;box-shadow:none}.main-summary .summary-card:before{display:none}.main-summary .summary-card-head{justify-content:flex-start;padding:0;border:0;margin:0 0 5px}.main-summary .summary-badge{padding:0;border:0;background:none;color:var(--amber);font-size:.76rem;letter-spacing:.03em}.main-summary .summary-kicker{display:none}.summary-text{margin:0;color:#d5dce4;font-size:.86rem;line-height:1.55}.main-summary .summary-card:last-child{border-bottom:0}
 
-
-/* Stack prediction, leaderboard, and chat in the right rail. */
-@media(min-width:1000px){.layout>.side{grid-template-rows:auto auto minmax(0,1fr)}.bottom-grid{grid-template-columns:minmax(0,1fr)!important}}
-@media(max-width:999px){.layout>.side{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto}.bottom-grid{grid-template-columns:minmax(0,1fr)!important}}
-
-/* Compact innings picker and consistent scorecard spacing. */
-.scorecard-panel .innings-select{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:0 0 16px;padding:0;border:0;background:transparent}
-.scorecard-panel .innings-choice{flex:0 1 150px;min-width:112px;max-width:180px;min-height:42px;padding:9px 14px;border:1px solid #354254;border-radius:10px;background:#182330;color:#aeb9c5;text-align:center}
-.scorecard-panel .innings-choice.active{border-color:#f5b942;background:#f5b942;color:#141a22}
-.scorecard-panel .innings-card{margin:0;padding:20px;border-radius:14px}
-.scorecard-panel .scorecard-details{gap:20px}
-@media(max-width:520px){.scorecard-panel .innings-choice{flex-basis:132px;min-width:112px}.scorecard-panel .innings-card{padding:16px}.scorecard-panel .scorecard-details{gap:16px}}
-/* Keep the chat panel compact beside the ball feed on desktop. */
-@media(min-width:1000px){.layout>.side{height:auto;align-self:start;align-content:start;grid-template-rows:auto auto 330px}.layout>.side>.panel:last-child{height:330px;min-height:0;display:flex;flex-direction:column}.layout>.side .chat-list{flex:1 1 auto;min-height:64px;max-height:none;overflow-y:auto}}
-/* Match the two desktop live panels and scroll their content internally. */
-@media(min-width:1000px){.layout>.panel:first-child{height:330px;min-height:330px;max-height:330px;display:flex;flex-direction:column}.layout>.panel:first-child>.panel-head{flex:0 0 auto}.layout>.panel:first-child .feed{height:auto;max-height:none;min-height:0;flex:1 1 auto;overflow-y:auto}}
-/* Place Ask the match immediately left of Fan chat. */
-@media(min-width:1000px){.layout>.side{grid-template-rows:auto auto 330px}.engagement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;height:330px;min-height:0}.engagement-grid>.panel{height:330px;min-height:0;display:flex;flex-direction:column}.engagement-grid .chat-list{flex:1 1 auto;min-height:64px;max-height:none;overflow-y:auto}}
-@media(min-width:701px) and (max-width:999px){.engagement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.engagement-grid>.panel{height:300px;min-height:0;display:flex;flex-direction:column}.engagement-grid .chat-list{flex:1 1 auto;min-height:60px;overflow-y:auto}}
-@media(max-width:700px){.engagement-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.engagement-grid>.panel{height:auto;min-height:0}.engagement-grid .chat-list{max-height:200px;overflow-y:auto}}
-/* Keep Ask the match under the feed in the left column. */
-@media(min-width:1000px){main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;grid-template-areas:"eyebrow eyebrow" "match match" "score score" "scorecard scorecard" "layout layout" "summary summary" "footer footer"!important}.layout{grid-area:layout!important;display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}.left-column{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;min-width:0}.layout>.side{height:auto;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 330px;gap:15px;align-content:start;min-width:0}.layout>.side>.panel:last-child{height:330px;min-height:0;display:flex;flex-direction:column}.layout>.side .chat-list{flex:1 1 auto;min-height:64px;max-height:none;overflow-y:auto}}
-@media(max-width:999px){main{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"eyebrow" "match" "score" "scorecard" "layout" "summary" "footer"!important}.layout{grid-area:layout!important;display:grid!important;grid-template-columns:minmax(0,1fr);gap:16px}.left-column{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}.layout>.side{height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px}.layout>.side>.panel:last-child{height:auto;min-height:0}.layout>.side .chat-list{max-height:240px;overflow-y:auto}}
-/* Keep the feed and ask cards stacked in the left column. */
-@media(min-width:1000px){.left-column>.panel:first-child{height:330px;min-height:330px;max-height:330px;display:flex;flex-direction:column}.left-column>.panel:first-child>.panel-head{flex:0 0 auto}.left-column>.panel:first-child .feed{height:auto;max-height:none;min-height:0;flex:1 1 auto;overflow-y:auto}}
-/* Stable two-column match layout with a single-column mobile fallback. */
+/* Compact 8/4 match-center grid using the supplied style sheet. */
 .shell{width:min(1320px,calc(100% - 32px));margin-inline:auto}
-main{display:flex!important;flex-direction:column!important;gap:18px!important;width:100%;padding:26px 0 48px}
-.layout{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:18px;align-items:start;width:100%;min-width:0}
-.left-column{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;min-width:0}
-.layout>.side{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 330px;gap:15px;align-content:start;align-self:start;height:auto;min-width:0;position:static}
-.layout>.side>.panel:last-child{height:330px;min-height:0;display:flex;flex-direction:column}
-.layout>.side .chat-list{flex:1 1 auto;min-height:64px;max-height:none;overflow-y:auto}
-.left-column>.panel:first-child{height:330px;min-height:330px;max-height:330px;display:flex;flex-direction:column}
-.left-column>.panel:first-child>.panel-head{flex:0 0 auto}
-.left-column>.panel:first-child .feed{height:auto;max-height:none;min-height:0;flex:1 1 auto;overflow-y:auto}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout>.side{grid-template-rows:auto auto auto}.layout>.side>.panel:last-child{height:auto;min-height:0}.layout>.side .chat-list{max-height:240px}.left-column>.panel:first-child{height:330px;min-height:330px;max-height:330px}}
-@media(max-width:560px){.shell{width:calc(100% - 24px)}main{gap:14px!important;padding-top:18px}.layout{gap:14px}.left-column{gap:14px}.layout>.side{gap:12px}.left-column>.panel:first-child{height:300px;min-height:300px;max-height:300px}.left-column>.panel:first-child .feed{max-height:none}}
-/* Full-width scoreboard, 8/4 scorecard and live-feed columns. */
 main{display:flex!important;flex-direction:column!important;gap:18px!important;width:100%;padding:26px 0 48px}
 .layout{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:18px;align-items:start;width:100%;min-width:0}
 .left-column{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;min-width:0}
-.layout>.side{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:330px auto auto auto;gap:15px;align-content:start;align-self:start;height:auto;min-width:0;position:static}
-.layout>.side>.panel:first-child{height:330px;min-height:330px;max-height:330px;display:flex;flex-direction:column}
-.layout>.side>.panel:first-child>.panel-head{flex:0 0 auto}
-.layout>.side>.panel:first-child .feed{height:auto;max-height:none;min-height:0;flex:1 1 auto;overflow-y:auto}
-.layout>.side>.panel:last-child{height:330px;min-height:0;display:flex;flex-direction:column}
-.layout>.side .chat-list{flex:1 1 auto;min-height:64px;max-height:none;overflow-y:auto}
-.scorecard-panel{width:100%;min-width:0}
-.scorecard-panel .scorecard-details{grid-template-columns:minmax(0,1fr);gap:18px}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout>.side{grid-template-rows:330px auto auto auto}.layout>.side>.panel:last-child{height:auto;min-height:0}.layout>.side .chat-list{max-height:240px}}
-@media(max-width:560px){main{gap:14px!important;padding-top:18px}.layout{gap:14px}.left-column{gap:14px}.layout>.side{gap:12px;grid-template-rows:300px auto auto auto}.layout>.side>.panel:first-child{height:300px;min-height:300px;max-height:300px}}
+.layout>.side{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:330px auto auto 330px;gap:15px;align-content:start;align-self:start;height:auto;min-width:0;position:static}
+.layout>.side>.panel:first-child{height:330px;min-height:330px;max-height:330px;display:flex;flex-direction:column}.layout>.side>.panel:first-child>.panel-head{flex:0 0 auto}.layout>.side>.panel:first-child .feed{height:auto;max-height:none;min-height:0;flex:1 1 auto;overflow-y:auto}
+.layout>.side>.panel:last-child{height:330px;min-height:0;display:flex;flex-direction:column}.layout>.side .chat-list{flex:1 1 auto;min-height:64px;max-height:none;overflow-y:auto}
+.scorecard-panel{width:100%;min-width:0}.scorecard-panel .scorecard-details{grid-template-columns:minmax(0,1fr);gap:18px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.layout>.side{grid-template-rows:300px auto auto auto}.layout>.side>.panel:first-child{height:300px;min-height:300px;max-height:300px}.layout>.side>.panel:last-child{height:auto;min-height:0}.layout>.side .chat-list{max-height:240px}}
+@media(max-width:560px){.shell{width:calc(100% - 24px)}main{gap:14px!important;padding-top:18px}.layout{gap:14px}.left-column{gap:14px}.layout>.side{gap:12px;grid-template-rows:280px auto auto auto}.layout>.side>.panel:first-child{height:280px;min-height:280px;max-height:280px}}
