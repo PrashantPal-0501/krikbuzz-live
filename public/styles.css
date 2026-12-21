@@ -42,3 +42,8 @@ main{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"eyebrow"
 
 /* Simple innings highlight rows */
 .main-summary .list{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.main-summary .summary-card{display:block;margin:0;padding:14px 4px;border:0;border-bottom:1px solid #ffffff16;border-radius:0;background:transparent;box-shadow:none}.main-summary .summary-card:before{display:none}.main-summary .summary-card-head{justify-content:flex-start;padding:0;border:0;margin:0 0 5px}.main-summary .summary-badge{padding:0;border:0;background:none;color:var(--amber);font-size:.76rem;letter-spacing:.03em}.main-summary .summary-kicker{display:none}.summary-text{margin:0;color:#d5dce4;font-size:.86rem;line-height:1.55}.main-summary .summary-card:last-child{border-bottom:0}
+
+
+/* Stack prediction, leaderboard, and chat in the right rail. */
+@media(min-width:1000px){.layout>.side{grid-template-rows:auto auto minmax(0,1fr)}.bottom-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:999px){.layout>.side{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto}.bottom-grid{grid-template-columns:minmax(0,1fr)!important}}
